@@ -1,0 +1,85 @@
+
+# SISTEMA DE PROMOCIONES DE UN RESTAURANTE
+
+# Matriz de productos:
+# [Nombre, Categoria, Precio base]
+
+MENU = [
+    ["Hamburguesa", "Comidas", 18000],
+    ["Pizza", "Comidas", 25000],
+    ["Gaseosa", "Bebidas", 8000],
+    ["Limonada", "Bebidas", 12000],
+    ["Helado", "Postres", 9000],
+    ["Torta", "Postres", 15000]
+]
+
+# Parametros de la promocion
+CATEGORIA_OBJETIVO = "Bebidas"
+UMBRAL_PRECIO = 10000
+DESCUENTO = 0.15
+
+
+# Funcion para calcular el precio final
+def calcular_precio_final(precio_base, categoria):
+
+    # Validar que el precio sea numerico y positivo
+    if not isinstance(precio_base, (int, float)):
+        raise ValueError("El precio debe ser numerico.")
+
+    if precio_base <= 0:
+        raise ValueError("El precio debe ser mayor que cero.")
+
+    # Aplicar promocion si cumple las condiciones
+    if (categoria == CATEGORIA_OBJETIVO
+            and precio_base > UMBRAL_PRECIO):
+
+        precio_final = precio_base * (1 - DESCUENTO)
+
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+
+# Procedimiento para mostrar los resultados
+def mostrar_promociones():
+
+    print("==========================================")
+    print("     PROMOCIONES DEL RESTAURANTE")
+    print("==========================================")
+    print(f"Categoria promocional: {CATEGORIA_OBJETIVO}")
+    print(f"Umbral de precio: ${UMBRAL_PRECIO:,.0f}")
+    print("Descuento aplicado: 15%")
+    print("------------------------------------------")
+
+    # Recorrer la matriz de productos
+    for producto in MENU:
+
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        try:
+            precio_final = calcular_precio_final(
+                precio_base, categoria
+            )
+
+            print(f"Producto: {nombre}")
+            print(f"Precio base: ${precio_base:,.0f}")
+            print(f"Precio final: ${precio_final:,.0f}")
+
+            if precio_final < precio_base:
+                print("Promocion: 15% de descuento")
+            else:
+                print("Promocion: No aplica")
+
+            print("------------------------------------------")
+
+        except ValueError as error:
+            print(f"Error en {nombre}: {error}")
+
+
+# Ejecutar el programa
+if __name__ == "__main__":
+    mostrar_promociones()
+  
